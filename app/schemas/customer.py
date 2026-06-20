@@ -7,6 +7,15 @@ from typing import Optional
 
 class CustomerInput(BaseModel):
     """Schema for customer input data"""
+
+    # age: int = Field(
+    #     ..., 
+    #     ge=18, 
+    #     le=100,
+    #     description="Age of the customer",
+    #     example=35
+    # )
+
     annual_income: float = Field(
         ..., 
         ge=0, 
@@ -21,12 +30,20 @@ class CustomerInput(BaseModel):
         description="Spending Score (1-100)",
         example=75
     )
-    
+
+    # @validator('age')
+    # def validate_age(cls, v):
+    #     if v <=18 or v >= 100:
+    #         raise ValueError('Age must be between 18 and 100')
+    #     return v
+
+   
     @validator('annual_income')
     def validate_income(cls, v):
         if v < 0:
             raise ValueError('Annual income must be positive')
         return v
+    
     
     @validator('spending_score')
     def validate_score(cls, v):

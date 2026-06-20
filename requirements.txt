@@ -23,3 +23,5 @@ httpx==0.28.1
 
 # Environment Management
 python-dotenv==1.0.1
+
+google-genai==0.1.1

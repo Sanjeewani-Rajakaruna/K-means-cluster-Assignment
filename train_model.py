@@ -1,8 +1,11 @@
+#import os
 import pandas as pd
 import pickle
+#import numpy as np
 from pathlib import Path
 from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
+#from sklearn.metrics import silhouette_score
 
 # Paths
 BASE_DIR = Path(__file__).resolve().parent
